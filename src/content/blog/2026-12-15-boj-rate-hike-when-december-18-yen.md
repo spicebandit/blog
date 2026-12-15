@@ -193,5 +193,3 @@ tags: ["일본은행", "엔화 환율", "원엔 환율", "금리인상"]
 - [일본 전기·가스 요금 보조 제도 개요(nippon.com)](https://www.nippon.com/en/japan-data/h01550/) — 2023년 1월 개시, 전기 kWh당 7엔·가스 ㎥당 30엔
 - [Japan logs record trade deficit for 2022(Nikkei Asia)](https://asia.nikkei.com/economy/trade/japan-logs-record-155bn-trade-deficit-for-2022-as-fuel-costs-jump) — 2022년 19.97조 엔, 직전 최대 2014년 12.8조 엔
 - [狂乱物価 — 1973년 11.7%·1974년 23.2%, 1973년 공정보합 4.25→9.00%](https://ja.wikipedia.org/wiki/%E7%8B%82%E4%B9%B1%E7%89%A9%E4%BE%A1)
-</content>
-</invoke>

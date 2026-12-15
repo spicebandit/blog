@@ -285,4 +285,3 @@ AI-RAN을 한 문장으로 정리하면 이렇다. **통신사가 AI 시대에 �
 - [Network World — The myth about how Amazon's Web service started just won't die](https://www.networkworld.com/article/936248/the-myth-about-how-amazon-s-web-service-started-just-won-t-die.html) (AWS 유휴 서버 재활용 통설 반박)
 - [DCD — Vodafone spins off telco tower assets as Vantage Towers](https://www.datacenterdynamics.com/en/news/vodafone-spins-telco-tower-assets-vantage-towers/) · [Dgtl Infra — Vodafone Sells Stake in €16.2bn Vantage Towers to KKR and GIP](https://dgtlinfra.com/vodafone-vantage-towers-kkr-gip/)
 - [Wikipedia — Telecoms crash](https://en.wikipedia.org/wiki/Telecoms_crash) (영국 225억 파운드, 독일 505억 유로 경매, 파월 "1조 달러") · [전자신문 — KT·SK텔레콤 와이브로 중단](https://www.etnews.com/20180313000261) (투자 2조 1,000억 원, 누적 매출 2,300억 원)
-</content>

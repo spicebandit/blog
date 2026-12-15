@@ -287,4 +287,3 @@ And the largest precedent for compute leasing as a business came from the side t
 - [Network World — The myth about how Amazon's Web service started just won't die](https://www.networkworld.com/article/936248/the-myth-about-how-amazon-s-web-service-started-just-won-t-die.html) (rebuttal of the idle-server origin story)
 - [DCD — Vodafone spins off telco tower assets as Vantage Towers](https://www.datacenterdynamics.com/en/news/vodafone-spins-telco-tower-assets-vantage-towers/) · [Dgtl Infra — Vodafone Sells Stake in €16.2bn Vantage Towers to KKR and GIP](https://dgtlinfra.com/vodafone-vantage-towers-kkr-gip/)
 - [Wikipedia — Telecoms crash](https://en.wikipedia.org/wiki/Telecoms_crash) (£22.5bn UK and €50.5bn German auctions, Powell's "trillion dollars") · [Electronic Times — KT and SK Telecom shut down WiBro](https://www.etnews.com/20180313000261) (₩2.1tn invested, ₩230bn cumulative revenue)
-</content>

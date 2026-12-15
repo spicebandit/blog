@@ -108,5 +108,3 @@ Above all — before the hardware numbers, first decide **"what size model is en
 - [SitePoint — Local LLMs on Apple Silicon (2026)](https://www.sitepoint.com/local-llms-apple-silicon-mac-2026/) (models by memory tier)
 - [InsiderLLM — Best Local LLMs for Mac 2026](https://insiderllm.com/guides/best-local-llms-mac-2026/) (M1–M5 benchmarks)
 - [ModelFit — Best LLM for MacBook by RAM tier](https://modelfit.io/guides/best-llm-for-macbook/) (recommendations by RAM tier)
-</content>
-</invoke>

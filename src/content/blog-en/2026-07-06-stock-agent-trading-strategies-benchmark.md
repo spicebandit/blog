@@ -107,5 +107,3 @@ The most important final principle. Don't get intoxicated by a flashy backtest; 
 - [Look-Ahead-Bench (arXiv 2026)](https://arxiv.org/pdf/2601.13770) (look-ahead bias in LLMs)
 
 *※ To reiterate: this article is not investment advice and does not guarantee returns from any specific security or strategy.*
-</content>
-</invoke>

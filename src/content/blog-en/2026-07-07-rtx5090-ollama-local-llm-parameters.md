@@ -109,5 +109,3 @@ So here's the conclusion: it's most accurate to see the RTX 5090 as a **"local L
 - [ModelFit — RTX 5090 Local LLM Benchmarks](https://modelfit.io/gpu/rtx-5090/) (32GB, tok/s by model)
 - [InsiderLLM — VRAM Requirements Cheat Sheet](https://insiderllm.com/guides/vram-requirements-local-llms/) (required VRAM by quantization)
 - [ToolHalla — Best Local LLMs for RTX 5090 (2026)](https://toolhalla.ai/blog/best-local-llms-rtx-5090-2026) (model recommendations & quantization)
-</content>
-</invoke>

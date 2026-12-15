@@ -138,5 +138,3 @@ That said, if you're running a live service for free, do remember this article's
 - [Supabase official getting-started guide](https://supabase.com/docs/guides/getting-started) (features & supported frameworks)
 - [Supabase Docs — restoring after a 90-day pause](https://supabase.com/docs/guides/troubleshooting/restore-project-after-90-days-pause) (pause, restore, and data-retention policy)
 - [Fortune (2025)](https://fortune.com/2025/04/22/exclusive-supabase-raises-200-million-series-d-at-2-billion-valuation/) · [TechCrunch (2025)](https://techcrunch.com/2025/10/03/supabase-nabs-5b-valuation-four-months-after-hitting-2b/) · [CNBC (2026)](https://www.cnbc.com/2026/06/04/database-startup-supabase-raises-500-million-10point5-billion-valuation.html) (funding & growth)
-</content>
-</invoke>
