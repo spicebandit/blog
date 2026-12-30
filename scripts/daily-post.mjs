@@ -12,6 +12,7 @@
  *
  * 실행:  node scripts/daily-post.mjs          (실제 실행)
  *        node scripts/daily-post.mjs --dry    (프롬프트만 출력, claude 호출 안 함)
+ *        FORCE_DOW=2 node scripts/daily-post.mjs --dry   (다른 요일 편성 점검. --dry에서만 듣는다)
  */
 
 import { spawn } from 'node:child_process';
@@ -26,15 +27,32 @@ const DRY = process.argv.includes('--dry');
 
 /* 요일별 영역·유형 편성 (0=일 … 6=토)
    즉답형 3 : 분석형 2. 트래픽은 즉답형이 만들고(네이버 유입이 구글의 37배),
-   분석형은 신뢰 자산으로 섞는다. */
+   분석형은 신뢰 자산으로 섞는다.
+
+   2026-12-30 개편 — 실장님 지시 "거시경제는 주제 제외. 에너지는 유지".
+   화요일 경제(즉답)를 들어내고 그 자리에 'AI·도구/API 실습'을 앉혔다. 근거는 GA4 90일 실측:
+   상위 랜딩 25개 중 거시경제 0편 / 에너지 1편인데, API·도구 실습 가이드(Supabase·토스증권
+   OpenAPI·DART·정부24)가 6~9월 글인 채로 10~12월 내내 롱테일 유입을 혼자 만들고 있었다.
+   금요일은 category를 economy로 두되 '산업 분석 전용'(지표 해설 금지)으로 좁혔다. */
 const PLAN = {
   1: { area: 'energy',  kind: '분석형' },
-  2: { area: 'economy', kind: '즉답형' },
+  2: { area: 'ai',      kind: '즉답형', focus: 'api' },
   3: { area: 'ai',      kind: '즉답형' },
   4: { area: 'energy',  kind: '즉답형' },
-  5: { area: 'economy', kind: '분석형' },
+  5: { area: 'economy', kind: '분석형', focus: 'industry' },
 };
 const AREA_LABEL = { energy: '에너지', economy: '경제·경영', ai: 'AI·AX' };
+
+/* 같은 영역이라도 요일마다 소재를 가른다. PLAN.focus에 달린 추가 지시. */
+const FOCUS_RULE = {
+  api: `**오늘은 'AI·도구/API 실습' 날입니다.** 소재는 **기관·서비스 단위 API 단독편**을 기본으로
+삼으십시오(공공데이터·금융·정부24 계열). 실제로 키를 발급받아 호출해 보고, 되는 것과 막히는 것을
+직접 확인한 결과를 쓰십시오. 넓게 묶은 "API 총정리"는 쓰지 않습니다 — 기관 하나당 한 편입니다.
+수요일(시사·오류·사용법 즉답)과 소재가 겹치지 않게 하십시오.
+topics-backlog.md의 '공공·금융 API 실습 축'에 후보와 실측 근거가 정리돼 있습니다.`,
+  industry: `**오늘은 '산업 분석' 날입니다.** category는 economy지만 **거시 지표 해설은 쓰지 않습니다.**
+기업·설비·공급망·산업구조·규제처럼 **대상이 손에 잡히는 주제**로 쓰십시오.`,
+};
 
 function loadKeyword() {
   if (!existsSync(KEYWORD_FILE)) return null;
@@ -46,12 +64,14 @@ function loadKeyword() {
   }
 }
 
-function buildPrompt({ area, kind, keyword }) {
+function buildPrompt({ area, kind, keyword, focus }) {
   const label = AREA_LABEL[area] ?? area;
+  const focusRule = focus && FOCUS_RULE[focus] ? `\n\n${FOCUS_RULE[focus]}` : '';
   const topicRule = keyword
     ? `오늘 주제는 **실장님이 지정하신 키워드: "${keyword}"** 입니다. 이 키워드로 쓰십시오.
 영역이 맞지 않으면 키워드를 우선하고, category는 키워드에 맞는 것으로 고르십시오.`
-    : `오늘 영역은 **${label}(category: ${area})**, 유형은 **${kind}**입니다.
+    : `오늘 영역은 **${label}(category: ${area})**, 유형은 **${kind}**입니다.${focusRule}
+
 주제는 당신이 정하십시오. 고르는 순서는 이렇습니다.
 1. **네이버 서치어드바이저의 실제 유입 검색어를 1순위로 보십시오.** 사람들이 실제로 친
    문장이 가장 잘 걸립니다. 조회가 어려우면 2번으로 갑니다.
@@ -64,13 +84,16 @@ function buildPrompt({ area, kind, keyword }) {
 **★ 주제를 확정하기 전에 반드시 통과시킬 기준 — '우리가 아니면 못 쓰는 각도가 있는가'**
 검색량이 많다는 이유만으로 고르지 마십시오. 이 블로그는 **에너지 업계 실무자가 쓰는
 에너지·전력 / 경제·산업 / AI·개발도구 블로그**입니다. 독자도 그래서 옵니다.
-- **쓴다 — 거시경제는 우리 영역입니다.** 금리·환율·물가·국채·무역·증시·원자재·산업 구조 같은
-  **거시경제와 산업 분석은 제한 없이 씁니다.** 이 블로그의 경제 글은 원래 그쪽입니다.
+- **★ 쓰지 않는다 — 거시경제 (2026-12-30 실장님 지시: "거시경제는 주제 제외. 에너지는 유지").**
+  금리·환율·물가·국채·무역수지·증시·원자재 같은 **거시 지표 해설은 쓰지 않습니다.**
+  GA4 90일 실측에서 상위 랜딩 25개 중 거시경제 글이 0편이었습니다. 발행 당일 외에 유입이 남지 않습니다.
+- **쓴다 — 산업 분석.** 기업·설비·공급망·산업구조·규제처럼 **대상이 손에 잡히는 글**은 그대로 씁니다.
+  가르는 선은 **지표냐 설비냐**입니다. ('미 국채 금리가 왜 오르나'는 안 씁니다 / '금리가 전기요금을
+  올린다 — 발전원가의 자본비용'은 씁니다. 같은 금리라도 후자는 발전소 공정률까지 내려갑니다.)
+- **쓴다 — 에너지·전력은 유지입니다.** 빈도·분량 그대로.
 - **쓰지 않는다**: 연말정산·부동산 매매·건강·보험·개인 재테크처럼 **개인의 생활 행정에 가깝고,
   전문 매체가 더 잘 쓰는 생활정보.** 검색량이 아무리 커도 안 됩니다. 사이트 정체성을 흐립니다.
-- 가르는 선은 **'시장·산업을 보는 글'이냐 '개인 민원을 돕는 글'이냐**입니다.
-  (예: '미국 국채 금리가 왜 오르나'는 쓴다. '연말정산 환급 더 받는 법'은 안 쓴다.
-   '전기요금 아끼는 법'은 생활정보지만 '산업용 요금제가 공장 원가를 어떻게 바꾸나'는 우리 글이다.)
+  ('전기요금 아끼는 법'은 생활정보지만 '산업용 요금제가 공장 원가를 어떻게 바꾸나'는 우리 글입니다.)
 - 자문: **"이 글을 다른 블로그가 썼다면 더 잘 썼을까?"** 그렇다면 주제를 바꾸십시오.
 - '블로그에 그 주제 글이 하나도 없다'는 것은 기회가 아니라 **영역 밖이라는 신호일 수 있습니다.**
 
@@ -162,7 +185,9 @@ function runClaude(prompt) {
 async function main() {
   const now = new Date();
   const dow = now.getDay();
-  const plan = PLAN[dow];
+  // FORCE_DOW는 --dry에서만 듣는다(요일별 프롬프트 점검용).
+  // 실제 실행에서까지 먹으면 환경변수 하나로 엉뚱한 영역이 발행되므로 DRY로 가둔다.
+  const plan = PLAN[DRY && process.env.FORCE_DOW ? +process.env.FORCE_DOW : dow];
 
   if (!plan) {
     console.log(`[daily-post] ${now.toISOString()} 주말(${dow}) — 건너뜀`);
